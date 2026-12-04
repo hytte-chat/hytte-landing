@@ -155,6 +155,23 @@ img { max-width: 100%; height: auto; display: block; }
   border-color: transparent;
 }
 .btn-ghost:hover { background: var(--accent-bg); color: var(--text-strong); }
+.btn-star {
+  background: var(--surface);
+  color: var(--text-strong);
+  border-color: var(--warn-border);
+}
+.btn-star:hover { border-color: var(--glow); color: var(--glow); }
+.star-count {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  color: var(--glow);
+}
+.release-tag {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--accent);
+}
+.release-tag:hover { color: var(--text-strong); }
 
 .icon-btn {
   width: 34px;

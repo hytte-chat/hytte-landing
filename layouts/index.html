@@ -87,7 +87,7 @@
             <span class="theme-icon-dark" aria-hidden="true">☀</span>
             <span class="theme-icon-light" aria-hidden="true">☾</span>
           </button>
-          <a href="{{ .Site.Params.github }}" class="btn btn-sm btn-ghost">GitHub</a>
+          <a href="{{ .Site.Params.github }}" class="btn btn-sm btn-star">★ Star <span class="star-count" hidden></span></a>
           <a href="{{ .Site.Params.docs }}/start/quick-start/" class="btn btn-sm btn-primary">Get started</a>
         </div>
       </div>
@@ -100,7 +100,8 @@
         <div class="container hero-inner">
           <div class="hero-badge">
             <span class="glow-dot" aria-hidden="true"></span>
-            Single Go binary · End-to-end encrypted, always · MIT
+            <a href="{{ .Site.Params.releases }}" class="release-tag">{{ .Site.Params.version }}</a>
+            <span>· Single Go binary · End-to-end encrypted, always · MIT</span>
           </div>
           <h1 class="hero-title">A warm little cabin<br />for your team.</h1>
           <p class="hero-sub">
@@ -117,7 +118,7 @@
           <div class="hero-cta">
             <a href="#install" class="btn btn-primary">Install hytte</a>
             <a href="{{ .Site.Params.docs }}" class="btn btn-secondary">Read the docs</a>
-            <a href="{{ .Site.Params.github }}" class="btn btn-ghost">View on GitHub</a>
+            <a href="{{ .Site.Params.github }}" class="btn btn-star">★ Star on GitHub <span class="star-count" hidden></span></a>
           </div>
 
           <figure class="hero-shot">
