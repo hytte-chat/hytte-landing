@@ -36,7 +36,6 @@
         "operatingSystem": "Linux, macOS, Windows, FreeBSD",
         "url": "https://hyttechat.com",
         "downloadUrl": "{{ .Site.Params.releases }}",
-        "softwareVersion": "{{ .Site.Params.version }}",
         "description": "{{ .Site.Params.description }}",
         "license": "https://github.com/hytte-chat/hytte/blob/main/LICENSE.md",
         "codeRepository": "{{ .Site.Params.github }}",
@@ -100,8 +99,8 @@
         <div class="container hero-inner">
           <div class="hero-badge">
             <span class="glow-dot" aria-hidden="true"></span>
-            <a href="{{ .Site.Params.releases }}" class="release-tag">{{ .Site.Params.version }}</a>
-            <span>· Single Go binary · End-to-end encrypted, always · MIT</span>
+            <a href="{{ .Site.Params.releases }}" class="release-tag" hidden></a>
+            <span>Single Go binary · End-to-end encrypted, always · MIT</span>
           </div>
           <h1 class="hero-title">A warm little cabin<br />for your team.</h1>
           <p class="hero-sub">

@@ -9,4 +9,3 @@ disableKinds = ["taxonomy", "term", "RSS"]
   github = "https://github.com/hytte-chat/hytte"
   docs = "https://docs.hyttechat.com"
   releases = "https://github.com/hytte-chat/hytte/releases"
-  version = "v0.1.0-rc.1"

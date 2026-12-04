@@ -85,7 +85,8 @@
     }
     if (meta.tag) {
       document.querySelectorAll(".release-tag").forEach(function (el) {
-        el.textContent = meta.tag;
+        el.textContent = meta.tag + " ·";
+        el.hidden = false;
       });
     }
   }
