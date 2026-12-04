@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Go vanity import meta tags -->
+    <meta name="go-import" content="hyttechat.com/hytte git https://github.com/hytte-chat/hytte" />
+    <meta name="go-source" content="hyttechat.com/hytte https://github.com/hytte-chat/hytte https://github.com/hytte-chat/hytte/tree/main{/dir} https://github.com/hytte-chat/hytte/blob/main{/file}#L{line}" />
+
+    <title>{{ .Site.Title }}</title>
+    <meta name="description" content="{{ .Site.Params.description }}" />
+    <link rel="canonical" href="{{ .Site.BaseURL }}" />
+    <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ .Site.BaseURL }}" />
+    <meta property="og:title" content="{{ .Site.Title }}" />
+    <meta property="og:description" content="{{ .Site.Params.description }}" />
+    <meta property="og:image" content="https://hyttechat.com/img/social.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ .Site.Title }}" />
+    <meta name="twitter:description" content="{{ .Site.Params.description }}" />
+    <meta name="twitter:image" content="https://hyttechat.com/img/social.png" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "hytte",
+        "applicationCategory": "CommunicationApplication",
+        "operatingSystem": "Linux, macOS, Windows, FreeBSD",
+        "url": "https://hyttechat.com",
+        "downloadUrl": "{{ .Site.Params.releases }}",
+        "softwareVersion": "{{ .Site.Params.version }}",
+        "description": "{{ .Site.Params.description }}",
+        "license": "https://github.com/hytte-chat/hytte/blob/main/LICENSE.md",
+        "codeRepository": "{{ .Site.Params.github }}",
+        "programmingLanguage": "Go",
+        "author": {
+          "@type": "Person",
+          "name": "Patrick Hener",
+          "url": "https://github.com/patrickhener"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
+    <!-- Avoid flash of wrong theme -->
+    <script>
+      (function () {
+        var saved = localStorage.getItem("hytte-theme");
+        var light = saved === "light" || (!saved && window.matchMedia("(prefers-color-scheme: light)").matches);
+        if (light) document.documentElement.setAttribute("data-theme", "light");
+      })();
+    </script>
+
+    <link rel="stylesheet" href="/css/main.css" />
+  </head>
+  <body>
+    <header class="nav" id="nav">
+      <div class="nav-inner">
+        <a href="#" class="nav-brand" aria-label="hytte home">
+          <img src="/img/mark.svg" alt="" width="28" height="28" class="brand-mark" />
+          <span class="brand-name">hytte</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features" class="nav-link">Features</a>
+          <a href="#tour" class="nav-link">Screenshots</a>
+          <a href="#security" class="nav-link">Security</a>
+          <a href="#compare" class="nav-link">Compare</a>
+          <a href="#install" class="nav-link">Install</a>
+          <a href="{{ .Site.Params.docs }}" class="nav-link">Docs</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+            <span class="theme-icon-dark" aria-hidden="true">☀</span>
+            <span class="theme-icon-light" aria-hidden="true">☾</span>
+          </button>
+          <a href="{{ .Site.Params.github }}" class="btn btn-sm btn-ghost">GitHub</a>
+          <a href="{{ .Site.Params.docs }}/start/quick-start/" class="btn btn-sm btn-primary">Get started</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-badge">
+            <span class="glow-dot" aria-hidden="true"></span>
+            Single Go binary · End-to-end encrypted, always · MIT
+          </div>
+          <h1 class="hero-title">A warm little cabin<br />for your team.</h1>
+          <p class="hero-sub">
+            <strong>hytte</strong> (Norwegian for <em>cabin</em>) is a self-hosted, end-to-end encrypted team chat in one static binary.
+            No external database, no passphrases to remember, no accounts with third parties.
+          </p>
+
+          <div class="hero-cmd" role="region" aria-label="Quick start command">
+            <code id="hero-command">go run hyttechat.com/hytte@latest --tunnel</code>
+            <button type="button" class="copy-btn" data-copy="go run hyttechat.com/hytte@latest --tunnel" aria-label="Copy command">Copy</button>
+          </div>
+          <p class="hero-cmd-note">Starts hytte and prints a public <code>https://</code> link your team can open right away.</p>
+
+          <div class="hero-cta">
+            <a href="#install" class="btn btn-primary">Install hytte</a>
+            <a href="{{ .Site.Params.docs }}" class="btn btn-secondary">Read the docs</a>
+            <a href="{{ .Site.Params.github }}" class="btn btn-ghost">View on GitHub</a>
+          </div>
+
+          <figure class="hero-shot">
+            <div class="window-chrome" aria-hidden="true">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="window-url">https://chat.example.com</span>
+            </div>
+            <img src="/img/chat-dark.png" alt="hytte desktop interface in dark theme showing channels, direct messages, Markdown, code highlighting and reactions" class="shot-dark" />
+            <img src="/img/chat-light.png" alt="hytte desktop interface in light theme showing channels, direct messages, Markdown, code highlighting and reactions" class="shot-light" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Built for small teams</p>
+            <h2>Everything a team chat needs. Nothing it doesn't.</h2>
+            <p class="section-lead">Drop one binary on a VPS, a Raspberry Pi, or your laptop. SQLite, web assets, TLS and tunnels are all built in.</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="card">
+              <div class="card-kicker">Always-on E2E</div>
+              <h3>Encrypted in the browser, by default</h3>
+              <p>Every channel, private channel, DM, reaction, file and link preview is encrypted with AES-256-GCM and signed with Ed25519. Your login password unlocks your keys via Argon2id — the server never sees either.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-kicker">Single binary</div>
+              <h3>Zero runtime dependencies</h3>
+              <p>Pure-Go SQLite (no CGO), embedded UI, fonts and icons. Built-in self-signed TLS, automatic Let's Encrypt, quick tunnels, and named Cloudflare tunnels for a stable custom domain without open ports.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-kicker">Team chat</div>
+              <h3>Channels, DMs, threads &amp; media</h3>
+              <p>Public and private channels, 1:1 and group DMs, one-level threads, <code>@mentions</code>, Markdown with syntax-highlighted code, emoji reactions, encrypted file uploads, YouTube &amp; social link previews, and <code>/giphy</code>.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-kicker">Strong sign-in</div>
+              <h3>2FA, hardware keys &amp; passkeys</h3>
+              <p>Authenticator apps (TOTP), security keys, backup codes, and passwordless passkeys with WebAuthn PRF key unwrapping so your passkey unlocks your encryption keys too.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-kicker">Mobile &amp; push</div>
+              <h3>Installable PWA with encrypted push</h3>
+              <p>Responsive drawers for phones and tablets, per-channel notification rules, encrypted keywords, and Web Push wake-ups decrypted locally inside the service worker.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-kicker">Search &amp; admin</div>
+              <h3>On-device search &amp; clean moderation</h3>
+              <p>Encrypted IndexedDB search index with <code>from:</code>, <code>in:</code>, <code>has:</code> and date filters. Admin panel with invite-only setup links, roles, channel archive/delete, user reports and a one-year audit log.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screenshot tour -->
+      <section class="section section-alt" id="tour">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Inside the cabin</p>
+            <h2>Real screenshots, dark and light.</h2>
+            <p class="section-lead">Generated directly from a running hytte binary — no mockups.</p>
+          </div>
+
+          <div class="tour-tabs" role="tablist" aria-label="Product screenshots">
+            <button type="button" role="tab" class="tab-btn active" aria-selected="true" data-shot="thread">Threads</button>
+            <button type="button" role="tab" class="tab-btn" aria-selected="false" data-shot="search">On-device search</button>
+            <button type="button" role="tab" class="tab-btn" aria-selected="false" data-shot="safety">Safety numbers</button>
+            <button type="button" role="tab" class="tab-btn" aria-selected="false" data-shot="admin">Admin panel</button>
+            <button type="button" role="tab" class="tab-btn" aria-selected="false" data-shot="mobile">Mobile PWA</button>
+          </div>
+
+          <div class="tour-stage">
+            <figure class="tour-panel active" data-panel="thread">
+              <img src="/img/thread.png" alt="Thread side panel in hytte keeping replies organized" loading="lazy" />
+              <figcaption>One-level threads keep side discussions out of the main channel while auto-following participants.</figcaption>
+            </figure>
+            <figure class="tour-panel" data-panel="search">
+              <img src="/img/search.png" alt="On-device encrypted search results panel with filters" loading="lazy" />
+              <figcaption>Search runs entirely on your device against an encrypted IndexedDB index — the server never sees your queries.</figcaption>
+            </figure>
+            <figure class="tour-panel" data-panel="safety">
+              <img src="/img/safety-number.png" alt="60-digit safety number verification dialog" loading="lazy" />
+              <figcaption>Compare 60-digit Signal-style safety numbers to verify keys, with trust-on-first-use warnings if a key changes.</figcaption>
+            </figure>
+            <figure class="tour-panel" data-panel="admin">
+              <img src="/img/admin-users.png" alt="Admin panel users tab showing roles, 2FA badges and setup links" loading="lazy" />
+              <figcaption>Manage accounts with 24-hour one-time setup links, 2FA resets, channel controls, reports and an audit log.</figcaption>
+            </figure>
+            <figure class="tour-panel tour-panel-phone" data-panel="mobile">
+              <img src="/img/phone-chat.png" alt="hytte mobile PWA conversation view on a phone screen" loading="lazy" />
+              <figcaption>Responsive mobile layout with slide-in drawers, installable to your home screen with Web Push notifications.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Security model -->
+      <section class="section" id="security">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Security model</p>
+            <h2>End-to-end encrypted, and honest about the limits.</h2>
+            <p class="section-lead">No buzzwords. Here is plainly what hytte protects and what any browser-based E2E app cannot.</p>
+          </div>
+
+          <div class="security-grid">
+            <div class="security-box">
+              <h3>What it protects</h3>
+              <ul>
+                <li><strong>Database leaks &amp; backups:</strong> messages, edits, reactions, files and notification keywords are stored only as ciphertext.</li>
+                <li><strong>Tunnel &amp; network observers:</strong> Cloudflare, reverse proxies and anyone on the wire only see encrypted payloads.</li>
+                <li><strong>Passive server admins:</strong> admins manage accounts and channels on metadata, and only see a message's text if a member explicitly reports it.</li>
+                <li><strong>Your password:</strong> Argon2id + HKDF splits it in the browser into a login secret and a local key-wrapping key. The password never leaves your device.</li>
+              </ul>
+            </div>
+
+            <div class="security-box security-box-warn">
+              <h3>Limits, stated plainly</h3>
+              <ul>
+                <li><strong>The server delivers the JavaScript:</strong> a compromised server or TLS terminator that <em>modifies</em> the served code can steal keys. Run hytte yourself or with an operator you trust.</li>
+                <li><strong>Metadata isn't encrypted:</strong> usernames, profiles, channel names, membership, timestamps, message sizes and IP addresses are visible to the server.</li>
+                <li><strong>No forward secrecy:</strong> history stays on the server so new devices can read it (like Matrix/Element, unlike Signal).</li>
+                <li><strong>Verify keys that matter:</strong> compare 60-digit safety numbers to catch a server swapping public keys.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="security-links">
+            <a href="{{ .Site.Params.docs }}/security/model/" class="btn btn-secondary">Read the full security model →</a>
+            <a href="{{ .Site.Params.docs }}/security/encryption/" class="btn btn-ghost">Cryptographic specification →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparison table (D14.2) -->
+      <section class="section section-alt" id="compare">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">How it compares</p>
+            <h2>A factual look at the trade-offs.</h2>
+            <p class="section-lead">hytte is built for teams that want zero-ops self-hosting and default encryption, not enterprise federation or SaaS app ecosystems.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th class="col-hytte">hytte</th>
+                  <th>Slack</th>
+                  <th>Mattermost</th>
+                  <th>Rocket.Chat</th>
+                  <th>Matrix / Element</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Self-hosted</th>
+                  <td class="col-hytte"><strong>Yes</strong> (single binary)</td>
+                  <td>No (SaaS only)</td>
+                  <td>Yes</td>
+                  <td>Yes</td>
+                  <td>Yes (federated)</td>
+                </tr>
+                <tr>
+                  <th>External database</th>
+                  <td class="col-hytte"><strong>None</strong> (built-in SQLite)</td>
+                  <td>Managed</td>
+                  <td>PostgreSQL</td>
+                  <td>MongoDB</td>
+                  <td>PostgreSQL / SQLite</td>
+                </tr>
+                <tr>
+                  <th>End-to-end encryption</th>
+                  <td class="col-hytte"><strong>Always on</strong>, every room</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>Optional (private rooms)</td>
+                  <td>Default in DMs/private</td>
+                </tr>
+                <tr>
+                  <th>Built-in TLS &amp; tunnel</th>
+                  <td class="col-hytte"><strong>Yes</strong> (LE, self-signed, Cloudflare)</td>
+                  <td>Managed</td>
+                  <td>Reverse proxy</td>
+                  <td>Reverse proxy</td>
+                  <td>Reverse proxy</td>
+                </tr>
+                <tr>
+                  <th>Message search</th>
+                  <td class="col-hytte"><strong>On-device</strong> (encrypted index)</td>
+                  <td>Server-side</td>
+                  <td>Server-side</td>
+                  <td>Server-side</td>
+                  <td>Desktop app (not web for E2E)</td>
+                </tr>
+                <tr>
+                  <th>2FA &amp; passkeys</th>
+                  <td class="col-hytte"><strong>Built-in</strong> (TOTP + WebAuthn)</td>
+                  <td>TOTP / SSO (paid)</td>
+                  <td>TOTP (SSO paid)</td>
+                  <td>TOTP</td>
+                  <td>Via homeserver / OIDC</td>
+                </tr>
+                <tr>
+                  <th>Federation / bridges</th>
+                  <td class="col-hytte">No (single team)</td>
+                  <td>Slack Connect (paid)</td>
+                  <td>Shared channels (paid)</td>
+                  <td>Federation (paid)</td>
+                  <td><strong>Yes</strong> (core design)</td>
+                </tr>
+                <tr>
+                  <th>License</th>
+                  <td class="col-hytte"><strong>MIT</strong> (all features free)</td>
+                  <td>Proprietary</td>
+                  <td>Source-available / paid tiers</td>
+                  <td>MIT / paid tiers</td>
+                  <td>Apache-2.0 / AGPL</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Install -->
+      <section class="section" id="install">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Up and running in a minute</p>
+            <h2>Pick how you want to run it.</h2>
+            <p class="section-lead">Linux, macOS, Windows and FreeBSD binaries with checksums and cosign signatures, plus Docker and native packages.</p>
+          </div>
+
+          <div class="install-box">
+            <div class="install-tabs" role="tablist" aria-label="Installation methods">
+              <button type="button" role="tab" class="tab-btn active" aria-selected="true" data-install="script">Install script</button>
+              <button type="button" role="tab" class="tab-btn" aria-selected="false" data-install="go">Go</button>
+              <button type="button" role="tab" class="tab-btn" aria-selected="false" data-install="docker">Docker</button>
+              <button type="button" role="tab" class="tab-btn" aria-selected="false" data-install="pkg">Debian / RPM</button>
+            </div>
+
+            <div class="install-panel active" data-install-panel="script">
+              <pre><code>curl -fsSL https://raw.githubusercontent.com/hytte-chat/hytte/main/install.sh | sh
+hytte --tunnel</code></pre>
+              <div class="install-foot">
+                <span>Verifies SHA-256 checksums and cosign signatures automatically.</span>
+                <button type="button" class="copy-btn" data-copy="curl -fsSL https://raw.githubusercontent.com/hytte-chat/hytte/main/install.sh | sh">Copy</button>
+              </div>
+            </div>
+
+            <div class="install-panel" data-install-panel="go">
+              <pre><code>go install hyttechat.com/hytte@latest
+hytte --tunnel</code></pre>
+              <div class="install-foot">
+                <span>Requires Go 1.26 or newer. No CGO or C compiler needed.</span>
+                <button type="button" class="copy-btn" data-copy="go install hyttechat.com/hytte@latest">Copy</button>
+              </div>
+            </div>
+
+            <div class="install-panel" data-install-panel="docker">
+              <pre><code>docker run -d --name hytte \
+  -p 8000:8000 \
+  -v hytte-data:/data \
+  ghcr.io/hytte-chat/hytte:latest</code></pre>
+              <div class="install-foot">
+                <span>Distroless <code>linux/amd64</code> &amp; <code>linux/arm64</code> image. Put behind HTTPS or a Cloudflare tunnel.</span>
+                <button type="button" class="copy-btn" data-copy="docker run -d --name hytte -p 8000:8000 -v hytte-data:/data ghcr.io/hytte-chat/hytte:latest">Copy</button>
+              </div>
+            </div>
+
+            <div class="install-panel" data-install-panel="pkg">
+              <pre><code># Download .deb or .rpm from GitHub Releases
+sudo apt install ./hytte_*_linux_amd64.deb
+sudo systemctl enable --now hytte</code></pre>
+              <div class="install-foot">
+                <span>Includes a hardened systemd unit, <code>/etc/hytte/hytte.env</code> and <code>/var/lib/hytte</code>.</span>
+                <a href="{{ .Site.Params.docs }}/install/systemd/">Systemd guide →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="install-more">
+            <a href="{{ .Site.Params.docs }}/install/cloudflare-tunnel/">Free stable URL with Cloudflare Tunnel →</a>
+            <a href="{{ .Site.Params.docs }}/install/reverse-proxy/">Caddy, nginx &amp; Traefik configs →</a>
+            <a href="{{ .Site.Params.releases }}">All releases →</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="/img/mark.svg" alt="" width="24" height="24" />
+          <span><strong>hytte</strong> — a warm little cabin for your team.</span>
+        </div>
+        <div class="footer-links">
+          <a href="{{ .Site.Params.docs }}">Docs</a>
+          <a href="{{ .Site.Params.docs }}/security/model/">Security</a>
+          <a href="{{ .Site.Params.github }}">GitHub</a>
+          <a href="{{ .Site.Params.releases }}">Releases</a>
+          <a href="https://github.com/hytte-chat/hytte/blob/main/LICENSE.md">MIT License</a>
+        </div>
+        <p class="footer-copy">© 2026 Patrick Hener. Zero analytics, zero cookies, self-hosted fonts.</p>
+      </div>
+    </footer>
+
+    <script src="/js/main.js" defer></script>
+  </body>
+</html>

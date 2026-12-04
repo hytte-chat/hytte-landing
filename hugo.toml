@@ -1,0 +1,12 @@
+baseURL = "https://hyttechat.com/"
+locale = "en-US"
+title = "hytte — Self-hosted, end-to-end encrypted team chat"
+
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  description = "A warm little cabin for your team: self-hosted, end-to-end encrypted team chat in a single Go binary. No external database, no passphrases, no tracking."
+  github = "https://github.com/hytte-chat/hytte"
+  docs = "https://docs.hyttechat.com"
+  releases = "https://github.com/hytte-chat/hytte/releases"
+  version = "v0.1.0-rc.1"
