@@ -174,7 +174,7 @@
             <article class="card">
               <div class="card-kicker">Search &amp; admin</div>
               <h3>On-device search &amp; clean moderation</h3>
-              <p>Encrypted IndexedDB search index with <code>from:</code>, <code>in:</code>, <code>has:</code> and date filters. Admin panel with invite-only setup links, roles, channel archive/delete, user reports and a one-year audit log.</p>
+              <p>Encrypted IndexedDB search index with <code>from:</code>, <code>in:</code>, <code>has:</code> and date filters. Admin panel with invite-only setup links (copy or email via SMTP), roles, channel archive/delete, user reports and a one-year audit log.</p>
             </article>
           </div>
         </div>
@@ -212,7 +212,7 @@
             </figure>
             <figure class="tour-panel" data-panel="admin">
               <img src="/img/admin-users.png" alt="Admin panel users tab showing roles, 2FA badges and setup links" loading="lazy" />
-              <figcaption>Manage accounts with 24-hour one-time setup links, 2FA resets, channel controls, reports and an audit log.</figcaption>
+              <figcaption>Manage accounts with 24-hour one-time setup links (copy or email over SMTP), 2FA resets, channel controls, reports and an audit log.</figcaption>
             </figure>
             <figure class="tour-panel tour-panel-phone" data-panel="mobile">
               <img src="/img/phone-chat.png" alt="hytte mobile PWA conversation view on a phone screen" loading="lazy" />
@@ -246,7 +246,7 @@
               <h3>Limits, stated plainly</h3>
               <ul>
                 <li><strong>The server delivers the JavaScript:</strong> a compromised server or TLS terminator that <em>modifies</em> the served code can steal keys. Run hytte yourself or with an operator you trust.</li>
-                <li><strong>Metadata isn't encrypted:</strong> usernames, profiles, channel names, membership, timestamps, message sizes and IP addresses are visible to the server.</li>
+                <li><strong>Metadata isn't encrypted:</strong> usernames, profiles, optional admin-entered invite emails, channel names, membership, timestamps, message sizes and IP addresses are visible to the server.</li>
                 <li><strong>No forward secrecy:</strong> history stays on the server so new devices can read it (like Matrix/Element, unlike Signal).</li>
                 <li><strong>Verify keys that matter:</strong> compare 60-digit safety numbers to catch a server swapping public keys.</li>
               </ul>
