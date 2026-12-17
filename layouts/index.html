@@ -75,6 +75,7 @@
         <nav class="nav-links" aria-label="Primary">
           <a href="#features" class="nav-link">Features</a>
           <a href="#tour" class="nav-link">Screenshots</a>
+          <a href="#ecosystem" class="nav-link">Ecosystem</a>
           <a href="#security" class="nav-link">Security</a>
           <a href="#compare" class="nav-link">Compare</a>
           <a href="#install" class="nav-link">Install</a>
@@ -143,8 +144,8 @@
           <div class="feature-grid">
             <article class="card">
               <div class="card-kicker">Always-on E2E</div>
-              <h3>Encrypted in the browser, by default</h3>
-              <p>Every channel, private channel, DM, reaction, file and link preview is encrypted with AES-256-GCM and signed with Ed25519. Your login password unlocks your keys via Argon2id — the server never sees either.</p>
+              <h3>Encrypted everywhere, by default</h3>
+              <p>Every channel, private channel, DM, reaction, poll, draft, file and link preview is encrypted with AES-256-GCM and signed with Ed25519. Your login password unlocks your keys via Argon2id — the server never sees either.</p>
             </article>
 
             <article class="card">
@@ -155,26 +156,44 @@
 
             <article class="card">
               <div class="card-kicker">Team chat</div>
-              <h3>Channels, DMs, threads &amp; polls</h3>
-              <p>Public and private channels, 1:1 and group DMs, one-level threads, encrypted polls, custom statuses &amp; server emoji, <code>Ctrl+K</code> quick switcher, pins, bookmarks, jump marks, Markdown with syntax-highlighted code, file uploads and <code>/giphy</code>.</p>
+              <h3>Channels, threads, polls &amp; emoji</h3>
+              <p>Public and private channels, 1:1 and group DMs, one-level threads, encrypted live polls with custom expiry, custom statuses &amp; server emoji, Markdown with syntax-highlighted code, file uploads and <code>/giphy</code>.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-kicker">Daily workflow</div>
+              <h3>Quick Switcher, pins &amp; Activity</h3>
+              <p>Jump anywhere with <code>Ctrl+K</code>, reference messages with permalinks and inline jump-mark cards, pin important updates, bookmark messages privately, follow threads in the Activity inbox, and set DND quiet hours.</p>
             </article>
 
             <article class="card">
               <div class="card-kicker">Strong sign-in</div>
               <h3>2FA, passkeys &amp; OIDC / SSO</h3>
-              <p>Authenticator apps (TOTP), security keys, backup codes, passwordless passkeys with WebAuthn PRF key unwrapping, and optional OIDC/SSO (Keycloak, Authentik, Pocket ID, Okta) while keeping E2E keys strictly client-side.</p>
+              <p>Authenticator apps (TOTP), security keys, backup codes, passwordless passkeys with WebAuthn PRF key unwrapping, active session revocation, and optional OIDC/SSO (Keycloak, Authentik, Pocket ID, Okta).</p>
             </article>
 
             <article class="card">
-              <div class="card-kicker">Clients &amp; bots</div>
-              <h3>Web PWA, terminal TUI &amp; E2E bots</h3>
-              <p>Offline-first installable PWA with encrypted push notifications, native terminal client (<a href="https://github.com/hytte-chat/hytte-tui"><code>hytte-tui</code></a>), and <a href="https://github.com/hytte-chat/hytte-bot"><code>hytte-bot</code></a> for CI messages and encrypted webhook bridges (GitHub, GitLab, Forgejo, Alertmanager, Grafana).</p>
+              <div class="card-kicker">Offline-first PWA</div>
+              <h3>Encrypted cache, queue &amp; push</h3>
+              <p>Installable mobile and desktop PWA with an encrypted IndexedDB history cache and an outgoing send queue that flushes on reconnect (re-encrypting across key rotations), plus locally decrypted Web Push.</p>
             </article>
 
             <article class="card">
-              <div class="card-kicker">Search &amp; ops</div>
-              <h3>On-device search, backups &amp; metrics</h3>
-              <p>Encrypted IndexedDB search index with filters. Admin panel with invite links, SMTP email, per-channel retention, storage dashboard, hot SQLite backups &amp; restore, <code>/healthz</code>, optional Prometheus <code>/metrics</code> and audit logging.</p>
+              <div class="card-kicker">On-device search</div>
+              <h3>Fast search without server plaintext</h3>
+              <p>Full-text search runs entirely on your device against a locally encrypted index with <code>from:</code>, <code>in:</code>, <code>has:file</code> and date filters — the server never sees your queries or message contents.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-kicker">Beyond the browser</div>
+              <h3>Terminal TUI &amp; E2E webhook bots</h3>
+              <p>Chat from your terminal with <a href="#ecosystem"><code>hytte-tui</code></a>, and bridge CI/CD or alerts from GitHub, GitLab, Forgejo, Alertmanager and Grafana end-to-end encrypted with <a href="#ecosystem"><code>hytte-bot</code></a>.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-kicker">Calm operations</div>
+              <h3>Hot backups, metrics &amp; admin</h3>
+              <p>Zero-downtime SQLite backups &amp; restore (CLI, scheduled, or Admin UI), <code>/healthz</code>, optional Prometheus <code>/metrics</code>, per-channel retention, storage dashboard, reusable invites, SMTP email and a one-year audit log.</p>
             </article>
           </div>
         </div>
@@ -190,15 +209,25 @@
           </div>
 
           <div class="tour-tabs" role="tablist" aria-label="Product screenshots">
-            <button type="button" role="tab" class="tab-btn active" aria-selected="true" data-shot="thread">Threads</button>
+            <button type="button" role="tab" class="tab-btn active" aria-selected="true" data-shot="polls">Encrypted polls</button>
+            <button type="button" role="tab" class="tab-btn" aria-selected="false" data-shot="switcher">Quick switcher</button>
+            <button type="button" role="tab" class="tab-btn" aria-selected="false" data-shot="thread">Threads</button>
             <button type="button" role="tab" class="tab-btn" aria-selected="false" data-shot="search">On-device search</button>
             <button type="button" role="tab" class="tab-btn" aria-selected="false" data-shot="safety">Safety numbers</button>
-            <button type="button" role="tab" class="tab-btn" aria-selected="false" data-shot="admin">Admin panel</button>
+            <button type="button" role="tab" class="tab-btn" aria-selected="false" data-shot="admin-bots">Admin &amp; Bots</button>
             <button type="button" role="tab" class="tab-btn" aria-selected="false" data-shot="mobile">Mobile PWA</button>
           </div>
 
           <div class="tour-stage">
-            <figure class="tour-panel active" data-panel="thread">
+            <figure class="tour-panel active" data-panel="polls">
+              <img src="/img/polls.png" alt="Encrypted live poll inside a hytte channel with percentage bars, pinned message and bot badge" loading="lazy" />
+              <figcaption>Questions and options are end-to-end encrypted while keyed HMAC tags let the server tally votes live without learning the labels.</figcaption>
+            </figure>
+            <figure class="tour-panel" data-panel="switcher">
+              <img src="/img/switcher.png" alt="hytte Cmd/Ctrl+K quick switcher modal jumping across channels, DMs, Activity and people" loading="lazy" />
+              <figcaption>Press <code>Cmd/Ctrl+K</code> to fuzzy-jump across unread channels, DMs, Activity, Saved bookmarks, and teammates.</figcaption>
+            </figure>
+            <figure class="tour-panel" data-panel="thread">
               <img src="/img/thread.png" alt="Thread side panel in hytte keeping replies organized" loading="lazy" />
               <figcaption>One-level threads keep side discussions out of the main channel while auto-following participants.</figcaption>
             </figure>
@@ -210,20 +239,75 @@
               <img src="/img/safety-number.png" alt="60-digit safety number verification dialog" loading="lazy" />
               <figcaption>Compare 60-digit Signal-style safety numbers to verify keys, with trust-on-first-use warnings if a key changes.</figcaption>
             </figure>
-            <figure class="tour-panel" data-panel="admin">
-              <img src="/img/admin-users.png" alt="Admin panel users tab showing roles, 2FA badges and setup links" loading="lazy" />
-              <figcaption>Manage accounts with 24-hour one-time setup links (copy or email over SMTP), 2FA resets, channel controls, reports and an audit log.</figcaption>
+            <figure class="tour-panel" data-panel="admin-bots">
+              <img src="/img/admin-bots.png" alt="Admin panel Bots tab showing E2E bot accounts, channels and token management" loading="lazy" />
+              <figcaption>Create scoped E2E bot accounts, manage channels, invites, OIDC/SSO, storage quotas, hot backups and the audit log from one panel.</figcaption>
             </figure>
             <figure class="tour-panel tour-panel-phone" data-panel="mobile">
               <img src="/img/phone-chat.png" alt="hytte mobile PWA conversation view on a phone screen" loading="lazy" />
-              <figcaption>Responsive mobile layout with slide-in drawers, installable to your home screen with Web Push notifications.</figcaption>
+              <figcaption>Offline-capable mobile PWA with slide-in drawers, encrypted channel cache, and Web Push notifications.</figcaption>
             </figure>
           </div>
         </div>
       </section>
 
+      <!-- Ecosystem: TUI, Bots & Go SDK -->
+      <section class="section" id="ecosystem">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Ecosystem</p>
+            <h2>Terminal client, E2E bots &amp; Go SDK.</h2>
+            <p class="section-lead">First-party companion tools built on hytte's shared pure-Go cryptography — keeping every message end-to-end encrypted outside the browser too.</p>
+          </div>
+
+          <div class="feature-grid ecosystem-grid">
+            <article class="card eco-card">
+              <div class="card-kicker">Terminal client</div>
+              <h3><code>hytte-tui</code></h3>
+              <p>A fast, Nord-themed Bubble Tea terminal client with vim navigation, <code>Ctrl+K</code> quick switcher, encrypted local search, interactive upload/download file picker, inline Kitty/Sixel/iTerm2 images, OSC 8 clickable links and OS keyring sign-in.</p>
+              <div class="eco-cmd">
+                <code>go install hyttechat.com/hytte-tui@latest</code>
+                <button type="button" class="copy-btn" data-copy="go install hyttechat.com/hytte-tui@latest" aria-label="Copy hytte-tui install command">Copy</button>
+              </div>
+              <div class="eco-links">
+                <a href="{{ .Site.Params.docs }}/use/tui/">TUI guide →</a>
+                <a href="https://github.com/hytte-chat/hytte-tui">GitHub →</a>
+              </div>
+            </article>
+
+            <article class="card eco-card">
+              <div class="card-kicker">CI &amp; Webhooks</div>
+              <h3><code>hytte-bot</code></h3>
+              <p>Real E2E bot accounts with scoped tokens and per-channel key isolation. Post from CI/cron via <code>hytte-bot send</code> (with <code>HYTTE_BOT_KEY</code>) or run <code>hytte-bot bridge</code> for encrypted GitHub, GitLab, Forgejo, Alertmanager, Grafana and JSON webhooks.</p>
+              <div class="eco-cmd">
+                <code>go install hyttechat.com/hytte-bot@latest</code>
+                <button type="button" class="copy-btn" data-copy="go install hyttechat.com/hytte-bot@latest" aria-label="Copy hytte-bot install command">Copy</button>
+              </div>
+              <div class="eco-links">
+                <a href="{{ .Site.Params.docs }}/admin/bots/">Bot &amp; bridge docs →</a>
+                <a href="https://github.com/hytte-chat/hytte-bot">GitHub →</a>
+              </div>
+            </article>
+
+            <article class="card eco-card">
+              <div class="card-kicker">Pure-Go SDK</div>
+              <h3><code>pkg/e2e</code> &amp; <code>pkg/client</code></h3>
+              <p>Build custom end-to-end encrypted clients, bots and automation in Go. Cross-language golden test vectors prove byte-for-byte compatibility with the browser's WebCrypto implementation — zero CGO required.</p>
+              <div class="eco-cmd">
+                <code>go get hyttechat.com/hytte/pkg/client</code>
+                <button type="button" class="copy-btn" data-copy="go get hyttechat.com/hytte/pkg/client" aria-label="Copy Go SDK command">Copy</button>
+              </div>
+              <div class="eco-links">
+                <a href="https://pkg.go.dev/hyttechat.com/hytte/pkg/client">pkg.go.dev →</a>
+                <a href="https://github.com/hytte-chat/hytte/tree/main/pkg">Browse pkg/ →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- Security model -->
-      <section class="section" id="security">
+      <section class="section section-alt" id="security">
         <div class="container">
           <div class="section-head">
             <p class="eyebrow">Security model</p>
@@ -235,17 +319,17 @@
             <div class="security-box">
               <h3>What it protects</h3>
               <ul>
-                <li><strong>Database leaks &amp; backups:</strong> messages, edits, reactions, files and notification keywords are stored only as ciphertext.</li>
+                <li><strong>Database leaks &amp; backups:</strong> messages, edits, reactions, polls, drafts, files and notification keywords are stored only as ciphertext.</li>
                 <li><strong>Tunnel &amp; network observers:</strong> Cloudflare, reverse proxies and anyone on the wire only see encrypted payloads.</li>
-                <li><strong>Passive server admins:</strong> admins manage accounts and channels on metadata, and only see a message's text if a member explicitly reports it.</li>
-                <li><strong>Your password:</strong> Argon2id + HKDF splits it in the browser into a login secret and a local key-wrapping key. The password never leaves your device.</li>
+                <li><strong>Passive server admins &amp; bots:</strong> admins manage accounts on metadata, and bots only receive keys for channels they are explicitly added to.</li>
+                <li><strong>Your password &amp; SSO:</strong> Argon2id + HKDF splits your password locally into a login secret and key-wrapping key. Even with OIDC/SSO enabled, your identity provider never sees your E2E keys.</li>
               </ul>
             </div>
 
             <div class="security-box security-box-warn">
               <h3>Limits, stated plainly</h3>
               <ul>
-                <li><strong>The server delivers the JavaScript:</strong> a compromised server or TLS terminator that <em>modifies</em> the served code can steal keys. Run hytte yourself or with an operator you trust.</li>
+                <li><strong>The server delivers the JavaScript:</strong> a compromised server or TLS terminator that <em>modifies</em> the served code can steal keys. Run hytte yourself or with an operator you trust (or use <code>hytte-tui</code> to verify client code locally).</li>
                 <li><strong>Metadata isn't encrypted:</strong> usernames, profiles, optional admin-entered invite emails, channel names, membership, timestamps, message sizes and IP addresses are visible to the server.</li>
                 <li><strong>No forward secrecy:</strong> history stays on the server so new devices can read it (like Matrix/Element, unlike Signal).</li>
                 <li><strong>Verify keys that matter:</strong> compare 60-digit safety numbers to catch a server swapping public keys.</li>
@@ -261,7 +345,7 @@
       </section>
 
       <!-- Comparison table (D14.2) -->
-      <section class="section section-alt" id="compare">
+      <section class="section" id="compare">
         <div class="container">
           <div class="section-head">
             <p class="eyebrow">How it compares</p>
@@ -300,7 +384,7 @@
                 </tr>
                 <tr>
                   <th>End-to-end encryption</th>
-                  <td class="col-hytte"><strong>Always on</strong>, every room</td>
+                  <td class="col-hytte"><strong>Always on</strong> (chat, polls, files, bots)</td>
                   <td>No</td>
                   <td>No</td>
                   <td>Optional (private rooms)</td>
@@ -323,15 +407,47 @@
                   <td>Desktop app (not web for E2E)</td>
                 </tr>
                 <tr>
-                  <th>2FA &amp; passkeys</th>
-                  <td class="col-hytte"><strong>Built-in</strong> (TOTP + WebAuthn)</td>
+                  <th>2FA, passkeys &amp; SSO</th>
+                  <td class="col-hytte"><strong>Built-in</strong> (TOTP, WebAuthn, OIDC/SSO)</td>
                   <td>TOTP / SSO (paid)</td>
                   <td>TOTP (SSO paid)</td>
-                  <td>TOTP</td>
+                  <td>TOTP / OIDC</td>
                   <td>Via homeserver / OIDC</td>
                 </tr>
                 <tr>
-                  <th>Federation / bridges</th>
+                  <th>Offline PWA cache &amp; queue</th>
+                  <td class="col-hytte"><strong>Yes</strong> (encrypted IndexedDB)</td>
+                  <td>App cache</td>
+                  <td>Mobile app</td>
+                  <td>Mobile app</td>
+                  <td>Client-dependent</td>
+                </tr>
+                <tr>
+                  <th>Bots &amp; webhooks</th>
+                  <td class="col-hytte"><strong>E2E</strong> (<code>hytte-bot</code> + Go SDK)</td>
+                  <td>Plaintext webhooks &amp; apps</td>
+                  <td>Plaintext webhooks</td>
+                  <td>Plaintext webhooks</td>
+                  <td>Appservices / bridges</td>
+                </tr>
+                <tr>
+                  <th>Official terminal client</th>
+                  <td class="col-hytte"><strong>Yes</strong> (<code>hytte-tui</code>)</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>Community clients</td>
+                </tr>
+                <tr>
+                  <th>Hot backups &amp; metrics</th>
+                  <td class="col-hytte"><strong>Built-in</strong> (<code>--backup</code>, <code>/healthz</code>, <code>/metrics</code>)</td>
+                  <td>Managed</td>
+                  <td>External DB dumps</td>
+                  <td>External DB dumps</td>
+                  <td>External DB dumps</td>
+                </tr>
+                <tr>
+                  <th>Federation</th>
                   <td class="col-hytte">No (single team)</td>
                   <td>Slack Connect (paid)</td>
                   <td>Shared channels (paid)</td>
@@ -353,7 +469,7 @@
       </section>
 
       <!-- Install -->
-      <section class="section" id="install">
+      <section class="section section-alt" id="install">
         <div class="container">
           <div class="section-head">
             <p class="eyebrow">Up and running in a minute</p>

@@ -387,6 +387,40 @@ img { max-width: 100%; height: auto; display: block; }
   color: var(--text-strong);
 }
 
+/* Ecosystem cards */
+.eco-card {
+  display: flex;
+  flex-direction: column;
+}
+.eco-card p {
+  flex: 1;
+}
+.eco-cmd {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+}
+.eco-cmd code {
+  font-size: 0.78rem;
+  white-space: nowrap;
+  color: var(--text-strong);
+}
+.eco-links {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
 /* Tabs */
 .tour-tabs, .install-tabs {
   display: flex;
