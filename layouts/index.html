@@ -161,6 +161,12 @@
             </article>
 
             <article class="card">
+              <div class="card-kicker">Zero-storage rooms</div>
+              <h3>Disposable blind-relay rooms</h3>
+              <p>Spin up password-based ephemeral rooms at <code>/room#&lt;secret&gt;</code>: Argon2id + AES-256-GCM in the browser, zero database or disk writes, optional guest access, manual Burn button, and automatic burn when the last person leaves.</p>
+            </article>
+
+            <article class="card">
               <div class="card-kicker">Team chat</div>
               <h3>Channels, threads, polls &amp; emoji</h3>
               <p>Public and private channels, 1:1 and group DMs, one-level threads, encrypted live polls with custom expiry, custom statuses &amp; server emoji, Markdown with syntax-highlighted code, file uploads and <code>/giphy</code>.</p>
@@ -541,6 +547,7 @@ sudo systemctl enable --now hytte</code></pre>
 
           <div class="install-more">
             <a href="{{ .Site.Params.docs }}/use/huddles/">Audio &amp; video huddles →</a>
+            <a href="{{ .Site.Params.docs }}/use/disposable-rooms/">Disposable rooms (/room) →</a>
             <a href="{{ .Site.Params.docs }}/use/tui/">Terminal client (hytte-tui) →</a>
             <a href="{{ .Site.Params.docs }}/admin/bots/">E2E bots &amp; webhooks (hytte-bot) →</a>
             <a href="{{ .Site.Params.docs }}/install/cloudflare-tunnel/">Free stable URL with Cloudflare Tunnel →</a>
