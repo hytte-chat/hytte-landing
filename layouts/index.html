@@ -155,6 +155,12 @@
             </article>
 
             <article class="card">
+              <div class="card-kicker">Audio &amp; video huddles</div>
+              <h3>WebRTC calls &amp; built-in TURN</h3>
+              <p>Start DTLS-SRTP encrypted voice, camera and screen-share huddles in any channel or DM — with Push-to-Talk, device picker, multi-device handoff/companion mode, and an optional built-in single-binary STUN/TURN relay.</p>
+            </article>
+
+            <article class="card">
               <div class="card-kicker">Team chat</div>
               <h3>Channels, threads, polls &amp; emoji</h3>
               <p>Public and private channels, 1:1 and group DMs, one-level threads, encrypted live polls with custom expiry, custom statuses &amp; server emoji, Markdown with syntax-highlighted code, file uploads and <code>/giphy</code>.</p>
@@ -192,8 +198,8 @@
 
             <article class="card">
               <div class="card-kicker">Calm operations</div>
-              <h3>Hot backups, metrics &amp; admin</h3>
-              <p>Zero-downtime SQLite backups &amp; restore (CLI, scheduled, or Admin UI), <code>/healthz</code>, optional Prometheus <code>/metrics</code>, per-channel retention, storage dashboard, reusable invites, SMTP email and a one-year audit log.</p>
+              <h3>Hot backups, restore &amp; metrics</h3>
+              <p>Zero-downtime SQLite backups &amp; verified live restore from the CLI or Admin UI, signed <code>--update</code> across server/TUI/bot, <code>/healthz</code>, Prometheus <code>/metrics</code>, optional single-session mode, storage cleanup and a one-year audit log.</p>
             </article>
           </div>
         </div>
@@ -264,7 +270,7 @@
             <article class="card eco-card">
               <div class="card-kicker">Terminal client</div>
               <h3><code>hytte-tui</code></h3>
-              <p>A fast, Nord-themed Bubble Tea terminal client with vim navigation, <code>Ctrl+K</code> quick switcher, encrypted local search, interactive upload/download file picker, inline Kitty/Sixel/iTerm2 images, OSC 8 clickable links and OS keyring sign-in.</p>
+              <p>A fast, Nord-themed Bubble Tea terminal client with vim navigation, <code>Ctrl+K</code> quick switcher, encrypted local search, interactive upload/download file picker, inline Kitty/Sixel/iTerm2 images, OS keyring sign-in and signed <code>--update</code>.</p>
               <div class="eco-cmd">
                 <code>go install hyttechat.com/hytte-tui@latest</code>
                 <button type="button" class="copy-btn" data-copy="go install hyttechat.com/hytte-tui@latest" aria-label="Copy hytte-tui install command">Copy</button>
@@ -291,8 +297,8 @@
 
             <article class="card eco-card">
               <div class="card-kicker">Pure-Go SDK</div>
-              <h3><code>pkg/e2e</code> &amp; <code>pkg/client</code></h3>
-              <p>Build custom end-to-end encrypted clients, bots and automation in Go. Cross-language golden test vectors prove byte-for-byte compatibility with the browser's WebCrypto implementation — zero CGO required.</p>
+              <h3><code>pkg/e2e</code>, <code>pkg/client</code> &amp; <code>pkg/update</code></h3>
+              <p>Build custom end-to-end encrypted clients, bots and automation in Go — plus signed GitHub Releases self-updates. Cross-language golden vectors prove byte-for-byte compatibility with the browser's WebCrypto implementation.</p>
               <div class="eco-cmd">
                 <code>go get hyttechat.com/hytte/pkg/client</code>
                 <button type="button" class="copy-btn" data-copy="go get hyttechat.com/hytte/pkg/client" aria-label="Copy Go SDK command">Copy</button>
@@ -439,8 +445,16 @@
                   <td>Community clients</td>
                 </tr>
                 <tr>
+                  <th>Audio &amp; video huddles</th>
+                  <td class="col-hytte"><strong>Built-in WebRTC</strong> (DTLS-SRTP + optional TURN)</td>
+                  <td>Huddles (paid for groups)</td>
+                  <td>Calls plugin / paid</td>
+                  <td>External (Jitsi/BBB)</td>
+                  <td>Element Call / LiveKit</td>
+                </tr>
+                <tr>
                   <th>Hot backups &amp; metrics</th>
-                  <td class="col-hytte"><strong>Built-in</strong> (<code>--backup</code>, <code>/healthz</code>, <code>/metrics</code>)</td>
+                  <td class="col-hytte"><strong>Built-in</strong> (CLI &amp; Admin UI restore, <code>/healthz</code>, <code>/metrics</code>)</td>
                   <td>Managed</td>
                   <td>External DB dumps</td>
                   <td>External DB dumps</td>
@@ -526,6 +540,7 @@ sudo systemctl enable --now hytte</code></pre>
           </div>
 
           <div class="install-more">
+            <a href="{{ .Site.Params.docs }}/use/huddles/">Audio &amp; video huddles →</a>
             <a href="{{ .Site.Params.docs }}/use/tui/">Terminal client (hytte-tui) →</a>
             <a href="{{ .Site.Params.docs }}/admin/bots/">E2E bots &amp; webhooks (hytte-bot) →</a>
             <a href="{{ .Site.Params.docs }}/install/cloudflare-tunnel/">Free stable URL with Cloudflare Tunnel →</a>
