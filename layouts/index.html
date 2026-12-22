@@ -169,13 +169,13 @@
             <article class="card">
               <div class="card-kicker">Team chat</div>
               <h3>Channels, threads, polls &amp; emoji</h3>
-              <p>Public and private channels, 1:1 and group DMs, one-level threads, encrypted live polls with custom expiry, custom statuses &amp; server emoji, Markdown with syntax-highlighted code, file uploads and <code>/giphy</code>.</p>
+              <p>Public and private channels, 1:1 and group DMs, one-level threads, quote-replies and forwards, voice messages, encrypted live polls with custom expiry, <code>@team</code> user groups, custom statuses &amp; server emoji, Markdown with syntax-highlighted code, file uploads and <code>/giphy</code>.</p>
             </article>
 
             <article class="card">
               <div class="card-kicker">Daily workflow</div>
               <h3>Quick Switcher, pins &amp; Activity</h3>
-              <p>Jump anywhere with <code>Ctrl+K</code>, reference messages with permalinks and inline jump-mark cards, pin important updates, bookmark messages privately, follow threads in the Activity inbox, and set DND quiet hours.</p>
+              <p>Jump anywhere with <code>Ctrl+K</code>, star favourites and sort conversations into your own encrypted sidebar sections, schedule messages for later, reference messages with permalinks and inline jump-mark cards, pin important updates, bookmark messages privately, follow threads in the Activity inbox, and set DND quiet hours.</p>
             </article>
 
             <article class="card">
@@ -199,7 +199,7 @@
             <article class="card">
               <div class="card-kicker">Beyond the browser</div>
               <h3>Terminal TUI &amp; E2E webhook bots</h3>
-              <p>Chat from your terminal with <a href="#ecosystem"><code>hytte-tui</code></a>, and bridge CI/CD or alerts from GitHub, GitLab, Forgejo, Alertmanager and Grafana end-to-end encrypted with <a href="#ecosystem"><code>hytte-bot</code></a>.</p>
+              <p>Chat from your terminal with <a href="#ecosystem"><code>hytte-tui</code></a>, bridge CI/CD or alerts from GitHub, GitLab, Forgejo, Alertmanager and Grafana end-to-end encrypted with <a href="#ecosystem"><code>hytte-bot</code></a>, and build bots with signed slash commands and buttons.</p>
             </article>
 
             <article class="card">
@@ -276,7 +276,7 @@
             <article class="card eco-card">
               <div class="card-kicker">Terminal client</div>
               <h3><code>hytte-tui</code></h3>
-              <p>A fast, Nord-themed Bubble Tea terminal client with vim navigation, <code>Ctrl+K</code> quick switcher, encrypted local search, interactive upload/download file picker, inline Kitty/Sixel/iTerm2 images, OS keyring sign-in and signed <code>--update</code>.</p>
+              <p>A fast, Nord-themed Bubble Tea terminal client with vim navigation, <code>Ctrl+K</code> quick switcher, encrypted local search, interactive upload/download file picker, inline Kitty/Sixel/iTerm2 images, favourites and sidebar sections, scheduled messages, bot commands and buttons, OS keyring sign-in and signed <code>--update</code>.</p>
               <div class="eco-cmd">
                 <code>go install hyttechat.com/hytte-tui@latest</code>
                 <button type="button" class="copy-btn" data-copy="go install hyttechat.com/hytte-tui@latest" aria-label="Copy hytte-tui install command">Copy</button>
@@ -290,7 +290,7 @@
             <article class="card eco-card">
               <div class="card-kicker">CI &amp; Webhooks</div>
               <h3><code>hytte-bot</code></h3>
-              <p>Real E2E bot accounts with scoped tokens and per-channel key isolation. Post from CI/cron via <code>hytte-bot send</code> (with <code>HYTTE_BOT_KEY</code>) or run <code>hytte-bot bridge</code> for encrypted GitHub, GitLab, Forgejo, Alertmanager, Grafana and JSON webhooks.</p>
+              <p>Real E2E bot accounts with scoped tokens and per-channel key isolation. Post from CI/cron via <code>hytte-bot send</code> (with <code>HYTTE_BOT_KEY</code>) or run <code>hytte-bot bridge</code> for encrypted GitHub, GitLab, Forgejo, Alertmanager, Grafana and JSON webhooks. Interactive bots get slash commands, buttons and private replies, all encrypted to the bot and signed by the sender.</p>
               <div class="eco-cmd">
                 <code>go install hyttechat.com/hytte-bot@latest</code>
                 <button type="button" class="copy-btn" data-copy="go install hyttechat.com/hytte-bot@latest" aria-label="Copy hytte-bot install command">Copy</button>
